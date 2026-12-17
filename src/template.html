@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>lightcones webring</title>
+  <meta name="description" content"A webring of weirdos and cool cats who like to make things re: music."/>
+  <style>
+    html {
+      margin: 0;
+      padding: 0;
+      font-size: 62.5%;
+      font-family: system-ui, sans-serif;
+      line-height: 1.2;
+    }
+    body {
+      font-size: 1.2rem;
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #ddd;
+    }
+    a, a:visited, a:link, a:active{
+      color: red;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      box-sizing: border-box;
+      min-height: 100vh;
+      width: 100vw;
+      max-width: 500px;
+      background: #080808;
+      border-left: 1px solid #333;
+      border-right: 1px solid #333;
+      padding: 1rem 2rem;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .header {
+      margin-bottom: 4em;
+    }
+    .header-title {
+      font-size: 4rem;
+      font-style: italic;
+      margin: 0;
+    }
+    .header-logo {
+      display: block;
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto;
+    }
+    .members-header {
+      font-style: italic;
+    }
+    .members-count {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .members-list {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+      padding: 0;
+    }
+    .members-list-item {
+      margin-bottom: 0.2rem;
+      width: 25%;
+    }
+    .member, 
+    .member:visited, 
+    .member:active {
+      display: block;
+      padding: 4px;
+      box-sizing: border-box;
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      .member:before {
+        content: ""
+      }
+
+      .member:hover:before {
+        content: ">";
+        margin-right: 5px;
+      }
+      
+      .member:hover {
+        text-decoration: none;
+      }
+    }
+
+    lightcones-webring {
+      --logo-filter: grayscale(100%);
+      --text-color: #ddd;
+      --anchor-color: red;
+      --anchor-hover-color: orange;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header-title">LIGHTCONES</h1>
+      <img src="./logo.webp" alt="lightcones logo" class="header-logo">
+      <p class="header-blurp">A webring of weirdos who like to make things re: music.</p>
+      <p>this webring is hosted by <a
+        href="https://mynameiskaneel.com/">kaneel</a> but kaneel is not
+      responsible or let alone in charge of all of lightcones.</p>
+    </header>
+    <main class="members">
+      <h1 class="members-header">PEOPLE</h1>
+      <ul class="members-list">
+        {% for member in members %}
+        <li class="members-list-item">
+          <a class="member" href="{{ member.url }}" title="{{ member.description }}">{{ member.name }}</a> 
+        </li>
+        {% endfor %}
+      </ul>
+    </main>
+    <lightcones-webring logo="bw">
+      <a href="https://lightcones.mynameiskaneel.com">lightcones webring</a>
+    </lightcones-webring>
+    <script src="/webring.js"></script>
+  </div>
+</body>
+</html>
