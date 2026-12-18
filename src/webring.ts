@@ -26,7 +26,7 @@
           <style>
             .webring {
               font-family: sans-serif;
-              font-size: 11px;
+              font-size: 1.2rem;
               margin-top: 20px;
               display: flex;
               gap: 10px;
