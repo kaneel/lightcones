@@ -32,10 +32,7 @@
               align-items: center;
               position: relative;
               display: inline-flex;
-              padding: 0.5rem 1rem;
               color: inherit;
-              border: 1px solid currentColor;
-              border-radius: 4px;
             }
             .webring:before {
               content: "~";
