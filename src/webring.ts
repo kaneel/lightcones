@@ -22,6 +22,8 @@
         const previous = this.members[(this.currentIndex - 1 + this.members.length) % this.members.length];
         const next = this.members[(this.currentIndex + 1) % this.members.length];
 
+        const withBorder = this.getAttribute('withBorder') === ''
+
         this.shadowRoot.innerHTML = `
           <style>
             :host { display:block }
@@ -33,6 +35,11 @@
               position: relative;
               display: inline-flex;
               color: inherit;
+              
+              ${withBorder && `
+                padding: 0.5rem 1rem;
+                border: 1px solid var(--border-colour, currentColor);
+                border-radius: 4px;`}
             }
             .webring:before {
               content: "~";

@@ -35,6 +35,15 @@ How to add to webring:
 It should display as soon the directory is updated on my server, just be
 patient, refresh, voila.
 
+You want a nice rounded border? I'm giving you border:
+
+```html
+<lightcones-webring withBorder>
+  <a href="https://lightcones.mynameiskaneel.com">lightcones webring</a>
+</lightcones-webring>
+<script src="https://lightcones.mynameiskaneel.com/webring.js"></script>
+```
+
 ## theming
 
 You'll probably want to get some of your own styling in there, so far this
@@ -47,6 +56,8 @@ lightcones-webring {
   --font-size: 1.2rem;
   --anchor-color: red;
   --anchor-hover-color: orange;
+  // if you added withBorder to the component, you can control the border color
+  --border-color: rebeccapurple;
 }
 ```
 
