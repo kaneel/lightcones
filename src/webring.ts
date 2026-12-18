@@ -72,7 +72,6 @@
             <div class="webring-info">
               <p>part of the <a href="${WEBRING_URL}">lightcones webring</a></p>
               <ul class="webring-actions">
-                <li><a class="home" href="${WEBRING_URL}">#</a></li>
                 <li><a class="random" href="#" id="random" title="no peeking! only click!">rnd</a></li>
                 <li><a class="prev" href="${previous.url}" title="${previous.description}">&lt;&lt;</a></li>
                 <li><a class="next" href="${next.url}" title="${next.description}">&gt;&gt;</a></li>

@@ -13,37 +13,35 @@
       font-size: 62.5%;
       font-family: system-ui, sans-serif;
       line-height: 1.2;
+      
+      --text-color: #ccc;
     }
     body {
       font-size: 1.2rem;
       margin: 0;
       padding: 0;
       background: #111;
-      color: #ddd;
+      color: var(--text-color);
     }
     a, a:visited, a:link, a:active{
       color: red;
       text-decoration: none;
     }
-    a:hover {
-      text-decoration: underline;
+    @media (hover: hover) {
+      a:hover {
+        text-decoration: underline;
+      }
     }
     .container {
       box-sizing: border-box;
-      min-height: 100vh;
-      width: 100vw;
-      max-width: 500px;
-      background: #080808;
-      border-left: 1px solid #333;
-      border-right: 1px solid #333;
-      padding: 1rem 2rem;
       margin: 0 auto;
-      text-align: center;
+      padding: 2rem;
     }
     .header {
       margin-bottom: 4em;
     }
     .header-title {
+      display: none;
       font-size: 4rem;
       font-style: italic;
       margin: 0;
@@ -52,7 +50,9 @@
       display: block;
       width: 100%;
       max-width: 200px;
-      margin: 0 auto;
+    }
+    .members {
+      margin: 0 0 10rem;
     }
     .members-header {
       font-style: italic;
@@ -78,16 +78,17 @@
       padding: 4px;
       box-sizing: border-box;
       text-decoration: none;
+      font-family: monospace;
+    }
+
+    .member:before {
+      content: "/";
+      margin-right: 5px;
     }
 
     @media (hover: hover) {
-      .member:before {
-        content: ""
-      }
-
       .member:hover:before {
         content: ">";
-        margin-right: 5px;
       }
       
       .member:hover {
@@ -95,26 +96,43 @@
       }
     }
 
-    lightcones-webring {
-      --logo-filter: grayscale(100%);
-      --text-color: #ddd;
-      --anchor-color: red;
-      --anchor-hover-color: orange;
+    .footer {
+      max-width: 300px;
+    }
+
+    .border {
+      position: relative;
+      padding: 4rem 0 0;
+    }
+    .border:before {
+      content: "////////////////////////";
+      position: absolute;
+      font-size: 1.6rem;
+      top: 0;
+      left: 0;
+    }
+    .border:after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      width: 108px;
+      height: 1.6rem;
+      background: var(--text-color); 
+    }
+    .footer  p {
+      margin: 0;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="header">
-      <h1 class="header-title">LIGHTCONES</h1>
       <img src="./logo.webp" alt="lightcones logo" class="header-logo">
-      <p class="header-blurp">A webring of weirdos who like to make things re: music.</p>
-      <p>this webring is hosted by <a
-        href="https://mynameiskaneel.com/">kaneel</a> but kaneel is not
-      responsible or let alone in charge of all of lightcones.</p>
+      <h1 class="header-title">LIGHTCONES</h1>
     </header>
-    <main class="members">
-      <h1 class="members-header">PEOPLE</h1>
+    <main class="members border">
+      <h1 class="members-header">LIGHTCONES PEOPLE</h1>
       <ul class="members-list">
         {% for member in members %}
         <li class="members-list-item">
@@ -123,9 +141,12 @@
         {% endfor %}
       </ul>
     </main>
-    <lightcones-webring logo="bw">
-      <a href="https://lightcones.mynameiskaneel.com">lightcones webring</a>
-    </lightcones-webring>
+    <footer class="footer border">
+      <p class="header-blurp">webring of lightcones, collective of the people.</p>
+      <p>this webring is hosted by <a
+        href="https://mynameiskaneel.com/">kaneel</a> but kaneel is not
+      responsible or let alone in charge of all of lightcones.</p>
+    </footer>
     <script src="/webring.js"></script>
   </div>
 </body>
