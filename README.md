@@ -44,7 +44,7 @@ variables:
 ```css
 lightcones-webring {
   --logo-filter: grayscale(100%);
-  --text-color: #ddd;
+  --font-size: 1.2rem;
   --anchor-color: red;
   --anchor-hover-color: orange;
 }

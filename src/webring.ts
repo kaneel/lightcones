@@ -24,24 +24,33 @@
 
         this.shadowRoot.innerHTML = `
           <style>
+            :host { display:block }
             .webring {
               font-family: sans-serif;
-              font-size: 1.2rem;
-              margin-top: 20px;
-              display: flex;
+              font-size: var(--font-size, 1.2rem);
               gap: 10px;
               align-items: center;
-              color: var(--text-color, #fff);
+              position: relative;
+              display: inline-flex;
+              padding: 0.5rem 1rem;
+              color: inherit;
+              border: 1px solid currentColor;
+              border-radius: 4px;
             }
-            .webring-info {
-              
+            .webring:before {
+              content: "~";
+              z-index: -1;
+              position: absolute;
+              inset: 0;
+              color: white;
+              font-size: 20rem;
+              font-weight: 100;
             }
             .webring-info p {
               margin: 0;
-              
             }
             .logo {
-              filter: var(--logo-filter, "none");
+              filter: var(--logo-filter, none);
               width: 40px;
               height: 40px;
               border-radius: 50%;
@@ -49,6 +58,7 @@
             }
 
             a, a:visited, a:active {
+              font-size: var(--font-size, 1.2rem);
               text-decoration: none;
               color: var(--anchor-color, blue);
             }
@@ -63,6 +73,7 @@
               margin: 0;
               padding: 0;
               list-style: none;
+              font-size: var(--font-size, 1.2rem);
               font-family: monospace;
               font-weight: bold;
             }
